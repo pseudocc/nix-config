@@ -16,6 +16,7 @@ let
     ];
   };
   cameraGst = cameraPkgs.gst_all_1;
+  bluetoothPciAddress = "0000:00:14.7";
 in
 {
   imports = [
@@ -84,9 +85,15 @@ in
   services.blueman.enable = true;
 
   # The Piano 2 times out after switching to LE 2M on this Intel controller.
-  # Prefer LE 1M without changing the keyboard firmware or other PHY choices.
+  # A driver reprobe after sleep can restore LE 2M and assign a new HCI index.
   services.udev.extraRules = ''
-    SUBSYSTEM=="bluetooth", ENV{DEVTYPE}=="host", KERNEL=="hci0", KERNELS=="0000:00:14.7", TAG+="systemd", ENV{SYSTEMD_WANTS}+="bluetooth-phy.service"
+    ACTION=="add", SUBSYSTEM=="bluetooth", ENV{DEVTYPE}=="host", KERNELS=="${bluetoothPciAddress}", TAG+="systemd", ENV{SYSTEMD_WANTS}+="bluetooth-phy.service"
+  '';
+
+  # A normal resume need not produce a udev add event. Don't hold up resume
+  # while the controller and BlueZ settle.
+  powerManagement.resumeCommands = ''
+    ${pkgs.systemd}/bin/systemctl --no-block start bluetooth-phy.service
   '';
 
   systemd.services.bluetooth-phy = {
@@ -96,10 +103,11 @@ in
 
     serviceConfig = {
       Type = "oneshot";
-      TimeoutStartSec = "420s";
+      TimeoutStartSec = "45s";
     };
 
     script = ''
+      export LC_ALL=C
       expected=(
         BR1M1SLOT BR1M3SLOT BR1M5SLOT
         EDR2M1SLOT EDR2M3SLOT EDR2M5SLOT
@@ -107,34 +115,46 @@ in
         LE1MTX LE1MRX LECODEDTX LECODEDRX
       )
 
+      mgmt() {
+        # Never use the default index or talk to an adapter on another bus.
+        [[ -d "$device" ]] || return 1
+        ${pkgs.coreutils}/bin/timeout 3 ${pkgs.bluez}/bin/btmgmt --index "$index" "$@"
+      }
+
       selected_matches() {
         local output line
         local -a selected
-        output="$(${pkgs.bluez}/bin/btmgmt --timeout 3 --index 0 phy 2>/dev/null)" || true
-        line="$(printf '%s\n' "$output" | sed -n 's/^Selected phys: *//p')"
+        output="$(mgmt phy 2>/dev/null)" || return 1
+        line="$(sed -n 's/^Selected phys: *//p' <<< "$output")"
         read -r -a selected <<< "$line"
         [[ "''${selected[*]}" == "''${expected[*]}" ]]
       }
 
-      # btmgmt can report failure while returning success, so verify the mask.
-      for attempt in {1..30}; do
-        # Do not change a different adapter if it happens to be named hci0.
-        if [[ -d /sys/devices/pci0000:00/0000:00:14.7/bluetooth/hci0 ]]; then
-          info="$(${pkgs.bluez}/bin/btmgmt --timeout 3 --index 0 info 2>/dev/null)" || true
-          if printf '%s\n' "$info" | grep -qE '^[[:space:]]*current settings:.*[[:space:]]powered([[:space:]]|$)'; then
-            if selected_matches; then
-              exit 0
-            fi
-            ${pkgs.bluez}/bin/btmgmt --timeout 3 --index 0 phy "''${expected[@]}" || true
-            if selected_matches; then
-              exit 0
-            fi
+      for attempt in {1..15}; do
+        # Look up the current index each time in case of a reprobe mid-retry.
+        for device in /sys/bus/pci/devices/${bluetoothPciAddress}/bluetooth/hci*; do
+          hci="''${device##*/}"
+          [[ -d "$device" && "$hci" =~ ^hci[0-9]+$ ]] || continue
+          index="''${hci#hci}"
+          info="$(mgmt info 2>/dev/null)" || continue
+          # Wait for BlueZ to power the controller without overriding rfkill
+          # or a manually disabled radio.
+          grep -qE '^[[:space:]]*current settings:.*[[:space:]]powered([[:space:]]|$)' <<< "$info" || continue
+          if selected_matches; then
+            echo "$hci: requested PHY selection already active"
+            exit 0
           fi
-        fi
+          mgmt phy "''${expected[@]}" || true
+          # btmgmt can report failure while returning success; read it back.
+          if selected_matches; then
+            echo "$hci: verified PHY selection with LE 2M disabled"
+            exit 0
+          fi
+        done
         sleep 1
       done
 
-      echo "Could not verify the requested hci0 PHY selection" >&2
+      echo "Could not verify PHY selection on ${bluetoothPciAddress}: controller unavailable, not powered, or PHY update failed" >&2
       exit 1
     '';
   };
