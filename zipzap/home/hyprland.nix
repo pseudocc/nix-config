@@ -177,6 +177,9 @@ in {
       ];
 
       config = {
+        # Avoid SDR/HDR modesets when apps enter or leave fullscreen.
+        render.cm_auto_hdr = 0;
+
         general = {
           gaps_in = 5;
           gaps_out = 15;
