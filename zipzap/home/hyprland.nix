@@ -1,5 +1,5 @@
 # vim: et:ts=2:sw=2
-{ config, lib, pkgs, flakes, ... }:
+{ config, lib, pkgs, flakes, nixosConfig, ... }:
 let
   colors = flakes.colors;
 
@@ -45,7 +45,6 @@ in {
     qq
     chromium
     mattermost-desktop
-    steam
     lutris
     neovim-terminal
   ];
@@ -128,7 +127,7 @@ in {
       ${browser} = lib.getExe pkgs.chromium;
       ${chat} = lib.getExe pkgs.mattermost-desktop;
       ${QQ} = "${pkgs.qq}/bin/qq";
-      ${Steam} = lib.getExe pkgs.steam;
+      ${Steam} = lib.getExe nixosConfig.programs.steam.package;
     };
     luaDispatcher = dispatcher: lua "hl.dsp.${dispatcher}";
     bind = keys: dispatcher: {
