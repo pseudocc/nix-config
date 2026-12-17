@@ -34,7 +34,7 @@ in {
       typescript      javascript      jsdoc
       haskell rust    zig     go      groovy
       proto   json    yaml    toml    xml     json5
-      udev    objdump awk     jq     tmux
+      udev    objdump awk     jq
 
       treesitter-pxu-grammar
     ];

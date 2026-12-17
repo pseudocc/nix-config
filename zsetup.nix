@@ -55,6 +55,7 @@ in {
       zsetup.unfree = [
         "qq"
         "discord"
+        "discord-unwrapped"
         "steam"
         "steam-original"
         "steam-unwrapped"
@@ -179,13 +180,12 @@ in {
         alsa.enable = true;
         alsa.support32Bit = true;
         pulse.enable = true;
-        jack.enable = true;
       };
 
       environment.systemPackages = with pkgs; [
         alsa-utils
         pamixer
-      ];
+      ] ++ optional cfg.pipewire config.services.pipewire.package.jack;
     };
 
     desktop = mkIf (cfg.desktop != null) {
@@ -230,18 +230,15 @@ in {
       services.avahi = {
         enable = true;
         nssmdns4 = true;
-        publish = {
-          enable = true;
-          userServices = true;
-          domain = true;
-          hinfo = true;
+        settings.publish = {
+          disable-publishing = false;
+          disable-user-service-publishing = false;
+          publish-addresses = true;
+          publish-domain = true;
+          publish-hinfo = true;
         };
       };
-      services.journald = {
-        extraConfig = ''
-          SystemMaxUse=200M
-        '';
-      };
+      services.journald.settings.Journal.SystemMaxUse = "200M";
       environment.systemPackages = with pkgs; [
         python3
         nodejs

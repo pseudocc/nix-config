@@ -30,30 +30,11 @@ in
     pkiBundle = "/var/lib/sbctl";
   };
 
-  boot.initrd.systemd.enable = true;
   boot.initrd.availableKernelModules = [ "xhci_pci" "thunderbolt" "nvme" "usb_storage" "sd_mod" ];
   boot.initrd.kernelModules = [ "dm-snapshot" "cryptd" ];
   boot.initrd.luks.devices."cryptroot".device = "/dev/disk/by-label/NIXLUKS";
 
-  boot.kernelPackages = pkgs.linuxPackages_latest.extend (_: prev: {
-    # Match PSys's shared declarations to the unmodified in-tree IPU7 core.
-    # The vendor-only bus fields otherwise corrupt memory during probe/use.
-    ipu7-drivers = prev.ipu7-drivers.overrideAttrs (old: rec {
-      version = "20260926_1900_40";
-      src = pkgs.fetchFromGitHub {
-        owner = "intel";
-        repo = "ipu7-drivers";
-        tag = version;
-        hash = "sha256-JdCtc+BWp9BlhyilVTwpBEWw4zxk/2VfaYfgX0O+vzw=";
-      };
-      patches = (old.patches or [ ]) ++ [
-        (pkgs.fetchpatch {
-          url = "https://github.com/intel/ipu7-drivers/pull/120.patch";
-          hash = "sha256-J+16bzLhrQ8/FTAaCLSUvbi9DjaWRkP7T8sq+DHBg+g=";
-        })
-      ];
-    });
-  });
+  boot.kernelPackages = pkgs.linuxPackages_latest;
   boot.kernelModules = [ "kvm-intel" ];
   boot.kernelParams = [ "console=tty1" ];
   boot.extraModulePackages = [ ];

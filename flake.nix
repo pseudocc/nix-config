@@ -4,7 +4,7 @@
 
   inputs = {
     # Nix
-    nixpkgs.url = "github:pseudocc/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:pseudocc/nixpkgs/nixos-26.11";
     # nixpkgs.url = "git+file:///home/pseudoc/projects/github/nixpkgs?ref=nixos-26.05";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
@@ -20,18 +20,16 @@
 
     nixos-hardware.url = "github:nixos/nixos-hardware";
 
-    ghostty.url = "github:ghostty-org/ghostty/tip";
-
     # Theme
     catppuccin.url = "github:catppuccin/nix";
 
     nixvim = {
-      url = "github:nix-community/nixvim/nixos-26.05";
+      url = "github:nix-community/nixvim/nixos-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -42,11 +40,6 @@
 
     hypriio = {
       url = "github:pseudocc/hypriio";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    hermes-agent = {
-      url = "github:NousResearch/hermes-agent/v2026.7.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

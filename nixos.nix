@@ -6,7 +6,7 @@
     flakeInputs = lib.filterAttrs (_: lib.isType "flake") flakes;
   in {
     settings = {
-      experimental-features = "nix-command flakes";
+      experimental-features = [ "nix-command" "flakes" ];
       flake-registry = "";
       trusted-users = [ "root" flakes.me.user ];
       substituters = [
@@ -24,6 +24,11 @@
 
     registry = lib.mapAttrs (_: flake: {inherit flake;}) flakeInputs;
     nixPath = lib.mapAttrsToList (n: _: "${n}=flake:${n}") flakeInputs;
+  };
+
+  catppuccin = {
+    enable = true;
+    autoEnable = false;
   };
 
   networking.useDHCP = lib.mkDefault true;
@@ -71,7 +76,6 @@
       "video"
       "wheel"
       "networkmanager"
-      "hermes"
     ];
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINuoseDzo0mUwBthHFnKfNPK1EdJTrpv7boeC1ybMsty pseudoc@nixos"

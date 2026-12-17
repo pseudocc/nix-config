@@ -1,7 +1,5 @@
-{ lib, pkgs, config, flakes, ... }:
+{ lib, pkgs, config, ... }:
 with lib; let
-  system = pkgs.stdenv.hostPlatform.system;
-  ghostty = flakes.ghostty.packages.${system}.default;
   cfg = config.programs.ghostty;
   Settings = with types; let
       Primitives = either str (either bool (either int float));
@@ -30,12 +28,8 @@ in {
       };
       description = "Ghostty configuration options";
     };
-    package = mkOption {
-      type = types.package;
-      default = ghostty;
-      defaultText = literalExpression "flakes.ghostty.packages.${system}.default";
-      description = "Ghostty package to install";
-    };
+    # Ghostty loads the host Mesa driver in-process, so use the system's nixpkgs.
+    package = mkPackageOption pkgs "ghostty" { };
   };
 
   config = mkIf cfg.enable {
