@@ -81,15 +81,7 @@
       imagemagick
     ];
     extraLuaPackages = luaPkgs: [ luaPkgs.magick ];
-    extraPlugins = let
-      muscle = flakes.muscle-nvim.packages.${pkgs.stdenv.hostPlatform.system}.default;
-    in [
-      pkgs.vimPlugins.harpoon2
-      muscle
-    ];
-    extraConfigLua = ''
-      ${builtins.readFile ./harpoon.lua}
-      require('muscle').setup()
-    '';
+    extraPlugins = [ pkgs.vimPlugins.harpoon2 ];
+    extraConfigLua = builtins.readFile ./harpoon.lua;
   };
 }

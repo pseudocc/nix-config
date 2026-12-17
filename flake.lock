@@ -832,26 +832,6 @@
         "type": "github"
       }
     },
-    "muscle-nvim": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1793785695,
-        "narHash": "sha256-e8rzqk0h9QW+tvcKHAgzVYL+6M0MoneeNktKFXi3YHg=",
-        "owner": "pseudocc",
-        "repo": "muscle.nvim",
-        "rev": "d498adbf1180374b91cb08e270e66301d7382327",
-        "type": "github"
-      },
-      "original": {
-        "owner": "pseudocc",
-        "repo": "muscle.nvim",
-        "type": "github"
-      }
-    },
     "nix-index-database": {
       "inputs": {
         "nixpkgs": [
@@ -1369,7 +1349,6 @@
         "home-manager": "home-manager_2",
         "hypriio": "hypriio",
         "lanzaboote": "lanzaboote",
-        "muscle-nvim": "muscle-nvim",
         "nix-index-database": "nix-index-database",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_10",
