@@ -687,11 +687,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1790147789,
-        "narHash": "sha256-Z+zn/gCm62eIqG7hNSt7BqTSMs1K6cQYhWmmystsPjg=",
+        "lastModified": 1797496152,
+        "narHash": "sha256-0f/voQRWhFhsAG7PpsFYMl/qvKuC5Jk9rdOl/y8sheY=",
         "owner": "pseudocc",
         "repo": "hypriio",
-        "rev": "25333ee2ae90dd04356aae3ad89043a2e1205438",
+        "rev": "529b099a7a032e6e7dec62f33fa09ce702b48201",
         "type": "github"
       },
       "original": {

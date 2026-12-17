@@ -124,6 +124,12 @@ in {
     QQ = "25";
     Steam = "26";
     lua = lib.generators.mkLuaInline;
+    workspaceApps = {
+      ${browser} = lib.getExe pkgs.chromium;
+      ${chat} = lib.getExe pkgs.mattermost-desktop;
+      ${QQ} = "${pkgs.qq}/bin/qq";
+      ${Steam} = lib.getExe pkgs.steam;
+    };
     luaDispatcher = dispatcher: lua "hl.dsp.${dispatcher}";
     bind = keys: dispatcher: {
       _args = [
@@ -145,12 +151,30 @@ in {
         scale = "auto";
       };
 
-      on = {
-        _args = [
-          "hyprland.start"
-          (lua "function()\n  hl.dispatch(hl.dsp.focus({ workspace = \"${void}\" }))\nend")
-        ];
-      };
+      on = [
+        {
+          _args = [
+            "hyprland.start"
+            (lua "function()\n  hl.dispatch(hl.dsp.focus({ workspace = \"${void}\" }))\nend")
+          ];
+        }
+        {
+          _args = [
+            "workspace.created"
+            (lua ''
+              function(ws)
+                if not ws.is_empty then return end
+
+                local workspace = ws.addressable_name
+                local command = (${lib.generators.toLua { } workspaceApps})[workspace]
+                if command then
+                  hl.exec_cmd(command, { workspace = workspace .. " silent" })
+                end
+              end
+            '')
+          ];
+        }
+      ];
 
       config = {
         general = {
@@ -374,17 +398,12 @@ in {
         }
       ];
 
-      workspace_rule = let
-        chromium = lib.getExe pkgs.chromium;
-        mattermost = lib.getExe pkgs.mattermost-desktop;
-        qq = "${pkgs.qq}/bin/qq";
-        steam = lib.getExe pkgs.steam;
-      in [
+      workspace_rule = [
         { workspace = void; default = true; default_name = "void"; }
-        { workspace = browser; on_created_empty = chromium; default_name = "browser"; }
-        { workspace = chat; on_created_empty = mattermost; default_name = "chat"; }
-        { workspace = QQ; on_created_empty = qq; default_name = "QQ"; }
-        { workspace = Steam; on_created_empty = steam; default_name = "Steam"; }
+        { workspace = browser; default_name = "browser"; }
+        { workspace = chat; default_name = "chat"; }
+        { workspace = QQ; default_name = "QQ"; }
+        { workspace = Steam; default_name = "Steam"; }
       ];
     };
   };
