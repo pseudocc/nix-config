@@ -55,14 +55,15 @@ in {
           ''vinputMakeHold("vinput record-rules", "vinput write-rules")'';
 
         bind = voiceBindings {
-          press = "SUPER + SHIFT + F23";
-          release = "F23";
+          # KEY_F23 (evdev 193) is XF86TouchpadOff/XF86Assistant in xkeyboard-config 2.49.
+          # Hyprland's code: syntax uses XKB keycodes (evdev + 8).
+          press = "SUPER + SHIFT + code:201";
+          release = "code:201";
           actions = "vinputRaw";
         }
         ++ voiceBindings {
-          # KEY_RIGHTALT (evdev 100) maps to Alt_R in this US XKB layout.
-          # Ignore modifiers on press as Alt_R is itself a modifier.
-          press = "Alt_R";
+          # Match physical KEY_RIGHTALT (evdev 100), not the sided modifier name.
+          press = "code:108";
           actions = "vinputRules";
           device = "at-translated-set-2-keyboard";
           ignorePressMods = true;
