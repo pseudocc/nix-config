@@ -6,7 +6,7 @@
 
     agents = {
       dev-auto = ./opencode/agents/dev-auto.md;
-      dev-gts = ./opencode/agents/dev-gts.md;
+      dev-gst = ./opencode/agents/dev-gst.md;
       dev-pragmatist = ./opencode/agents/dev-pragmatist.md;
       dev-refactor = ./opencode/agents/dev-refactor.md;
       dev-reliability = ./opencode/agents/dev-reliability.md;
