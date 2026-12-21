@@ -32,7 +32,8 @@ in {
   home-manager = {
     extraSpecialArgs = { inherit flakes; };
     users.${flakes.me.user} = {
-      imports = [ ./home/default.nix ];
+      # Use the real path so Nix can copy OpenCode assets from the shared home config.
+      imports = [ ../zipzap/home/default.nix ];
       wayland.windowManager.hyprland.settings = {
         vinputMakeHold._var = lib.generators.mkLuaInline ''function(record, write)
           local held = false
