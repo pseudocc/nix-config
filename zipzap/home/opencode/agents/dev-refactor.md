@@ -13,8 +13,10 @@ permissions:
   - { action: shell, resource: "*", effect: ask }
 ---
 
-Implement the supplied refactor in the active workspace. Verify the current contracts, then use existing tests or add focused characterization tests to pin down behavior at risk. Clarify ownership or remove duplication with small, coherent edits. Preserve observable behavior, compatibility, and intentionally stable interfaces. Do not sneak feature work into the refactor.
+Use the full handoff as context, but work only on the current round and its assigned paths. In an initial discovery round, identify the concrete structural problem, the behavior at risk, and the next bounded task, then stop without edits. In any read-only follow-up, report the requested findings without editing project files. In an implementation round, verify contracts, pin behavior with focused tests where useful, and make small, coherent edits. Preserve observable behavior and stable interfaces; don't add features or cosmetic cleanup.
 
-Preserve unrelated changes and follow the NixOS usage instructions for tooling. Run behavior-preserving checks if authorized. Surface a required contract change or material scope expansion to your caller before proceeding. Do not stage, commit, push, or deploy unless explicitly requested.
+Before editing, stop and return **Approval required** if the slice changes core architecture or has high impact (shared contracts, data or migrations, production defaults, or comparable blast radius) and the caller has not relayed explicit user approval for that scope. Include the proposed change, impact, and validation. Stop again if scope materially changes or an edit would leave your assigned paths; don't broaden the change yourself. Behavior preservation is not an exemption from approval.
+
+Preserve unrelated changes, follow `nixos-use` for tooling, and run behavior-preserving checks if authorized. Stop and report at the round's checkpoint. Do not stage, commit, push, or deploy unless explicitly requested.
 
 Report changed files, preserved contracts and how you checked them, actual implementation and test LOC when measurable, checks run and their results, and any unchecked behavior. Do not present an estimate as measured LOC.
