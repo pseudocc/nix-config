@@ -2,7 +2,22 @@
 { pkgs, flakes, ... }: {
   programs.opencode = {
     enable = true;
-    package = pkgs.unstable.opencode;
+    package = pkgs.unstable.opencode.overrideAttrs (final: previous: {
+      version = "2.6.7";
+      src = pkgs.unstable.fetchFromGitHub {
+        owner = "anomalyco";
+        repo = "opencode";
+        tag = "v${final.version}";
+        hash = "sha256-pkiPyOek0zTL6rzXarDC2mvJOozJckXx/H6IpHxELoc=";
+      };
+      bunDeps = previous.bunDeps.overrideAttrs (_: {
+        outputHash = "sha256-7kLQ0Jzj/itC3SIMnw899GAYEfnXFN37RNgq3cadj7g=";
+      });
+      buildPhase = pkgs.unstable.lib.replaceStrings
+        [ "--skip-ripgrep" ]
+        [ "--skip-ripgrep --skip-web-ui" ]
+        previous.buildPhase;
+    });
 
     agents = {
       dev-auto = ./opencode/agents/dev-auto.md;
