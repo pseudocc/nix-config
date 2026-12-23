@@ -18,30 +18,10 @@
       plan-design-throwaway = ./opencode/agents/plan-design-throwaway.md;
     };
 
-    skills.language-coach = ./opencode/skills/language-coach;
-
-    commands.commit = ''
-      # Commit Command
-
-      You are an expert in git and version control, and you are very strict about commit messages.
-      You always follow the Conventional Commits specification, and you always write a detailed commit message.
-
-      ## Commit Message Format
-      The commit message should be in the following format:
-      ```
-      <type>(<scope>): <short summary>
-
-      <detailed description>
-
-      <footer>
-      ```
-      Where:
-      - `<type>` is one of the following: feat, fix, docs, style, refactor, perf, test, chore
-      - `<scope>` is optional and can be anything that describes the scope of the change
-      - `<short summary>` is a short summary of the change (max 50 characters)
-      - `<detailed description>` is a detailed description of the change (optional)
-      - `<footer>` is optional and can contain any additional information (e.g. issue number)
-    '';
+    skills = {
+      git-commit = ./opencode/skills/git-commit;
+      language-coach = ./opencode/skills/language-coach;
+    };
 
     settings = {
       autoupdate = true;
