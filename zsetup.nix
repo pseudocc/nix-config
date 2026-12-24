@@ -71,7 +71,7 @@ in {
           {
             name = "ubuntu-dev";
             config."cloud-init.user-data" = ''
-#cloud-config
+              #cloud-config
               package_upgrade: true
               packages:
                 - bash-completion
