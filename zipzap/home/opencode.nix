@@ -35,7 +35,9 @@
 
     skills = {
       git-commit = ./opencode/skills/git-commit;
+      git-worktree = ./opencode/skills/git-worktree;
       language-coach = ./opencode/skills/language-coach;
+      swarm-it = ./opencode/skills/swarm-it;
     };
 
     settings = {
