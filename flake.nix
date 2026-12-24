@@ -5,7 +5,6 @@
   inputs = {
     # Nix
     nixpkgs.url = "github:pseudocc/nixpkgs/nixos-26.11";
-    # nixpkgs.url = "git+file:///home/pseudoc/projects/github/nixpkgs?ref=nixos-26.05";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
     vinput = {

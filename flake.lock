@@ -1284,8 +1284,8 @@
         "rust-overlay": "rust-overlay_3"
       },
       "locked": {
-        "lastModified": 1794121552,
-        "narHash": "sha256-PErhN5CA/gm26+pTdgG53Td059L0w3syNvLGTlwDNak=",
+        "lastModified": 1798033994,
+        "narHash": "sha256-DNNJEySQ9oG2PS3d/92mjZYTdYQPtZO+Fr7ETho1XBk=",
         "path": "/home/pseudoc/projects/github/vinput",
         "type": "path"
       },

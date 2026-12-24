@@ -60,7 +60,6 @@ in {
         "steam-original"
         "steam-unwrapped"
         "steam-run"
-        "github-copilot-cli"
         "copilot-language-server"
       ];
     };
@@ -216,7 +215,6 @@ in {
           };
         in {
           inherit (unstable)
-            github-copilot-cli
             qq
             discord
             steam
@@ -252,7 +250,7 @@ in {
         ripgrep
         p7zip
         unzip
-        github-copilot-cli
+        jq
       ];
 
       nixpkgs.config.allowUnfreePredicate = _pkgs: builtins.elem (lib.getName _pkgs) cfg.unfree;
