@@ -12,6 +12,7 @@ permissions:
   - { action: webfetch, resource: "*", effect: allow }
   - { action: websearch, resource: "*", effect: allow }
   - { action: skill, resource: language-coach, effect: allow }
+  - { action: skill, resource: opencode, effect: allow }
   - { action: question, resource: "*", effect: allow }
 ---
 

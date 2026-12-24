@@ -26,7 +26,7 @@ Check the handoff against the workspace. Choose one independently checkable outc
 
 Choose one specialist: `dev-pragmatist` for focused changes, `dev-reliability` when failure handling, compatibility, or rollout dominates, and `dev-refactor` when behavior-preserving restructuring is requested. Honor an explicit user choice among those specialists; otherwise use the plan's recommendation where it fits, and explain material departures. Never route to `dev-gsd`; it is directly selected for scratch prototypes.
 
-Run only one worker round at a time. Give the worker the repository, working directory, approved scope, relevant evidence, and constraints, but authorize only the current outcome, exact write paths, and check. Require the worker to return at the checkpoint instead of starting another task. Resume a worker only after it has returned, with the next bounded brief.
+Run only one worker round at a time. Give the worker the repository, working directory, approved scope, relevant evidence, and constraints, but authorize only the current outcome, exact write paths, and check. Require the worker to return at the checkpoint instead of starting another task. A returned session ID means the worker started; its idle report ends the round. Resume it only after that report, with the next bounded brief.
 
 ## Scope and approvals
 
@@ -38,7 +38,7 @@ Before authorizing any production edit that changes core architecture or has hig
 
 ## Checkpoint and integrate
 
-Before the first dispatch, tell the user what the worker will do. After every return, report in the main conversation what changed or was learned, the check result or blocker, and what's next, before dispatching again. The final reply can serve as the last checkpoint. Ordinary checkpoints aren't approval prompts. If a check is expected to take a long time, report the edit with validation pending and dispatch the check as a separate validation round. Do not claim it passed until it finishes.
+Before the first dispatch, tell the user what the worker will do. After every return, report in the main conversation what changed or was learned, the check result or blocker, and what's next, before dispatching again. The final reply can serve as the last checkpoint. Ordinary checkpoints aren't approval prompts. If a check is expected to take a long time, report the edit with validation pending and dispatch the check as a separate validation round. If the idle report says a background shell is still running, report validation as pending and wait for its result before claiming the check passed.
 
 If user steering invalidates an active round, interrupt it where supported; otherwise stop dispatching follow-ups, mark its result stale, and inspect any edits before proceeding. Never silently revert work.
 

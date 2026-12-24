@@ -11,7 +11,7 @@ Use a Conventional Commit subject (`type(scope): summary`, with optional scope).
 
 ## Sign first
 
-Record `HEAD` before the attempt (or note that the branch has no commits yet). Run `GIT_TRACE=1 git commit -S` with the prepared message and scope, and set the shell tool timeout to 30 seconds. Use the configured signing key; tracing helps distinguish a wait in GPG from a wait in a Git hook.
+Record `HEAD` before the attempt (or note that the branch has no commits yet). Run `GIT_TRACE=1 timeout --kill-after=3s 60s git commit -S` with the prepared message and scope. Set the shell tool timeout longer than 63 seconds so the process-level deadline takes effect first. A foreground shell tool timeout alone can leave Git running in the background. Use the configured signing key; tracing helps distinguish a wait in GPG from a wait in a Git hook.
 
 If the attempt times out **while waiting for GPG**, confirm the process has stopped, `HEAD` has not changed, and the same changes are ready to commit. Retry once with the same scope and message, replacing `-S` with `--no-gpg-sign`. This applies only to that commit; don't change Git settings. Don't retry unsigned after a hook failure, a rejected signing prompt, or a timeout you can't attribute to signing. Report the blocker instead. If a commit was already created, inspect it rather than retrying.
 
