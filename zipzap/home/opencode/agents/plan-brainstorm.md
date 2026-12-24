@@ -13,15 +13,20 @@ permissions:
   - { action: websearch, resource: "*", effect: allow }
   - { action: skill, resource: language-coach, effect: allow }
   - { action: skill, resource: opencode, effect: allow }
+  - { action: skill, resource: persona-mimics, effect: allow }
+  - { action: external_directory, resource: "~/.local/state/opencode/persona-mimics/feedback/*", effect: allow }
+  - { action: edit, resource: "~/.local/state/opencode/persona-mimics/feedback/*.md", effect: allow }
   - { action: question, resource: "*", effect: allow }
   - { action: subagent, resource: plan-design-pragmatist, effect: allow }
   - { action: subagent, resource: plan-design-architect, effect: allow }
   - { action: subagent, resource: plan-design-skeptic, effect: allow }
 ---
 
+At the start of work, load `persona-mimics` if it isn't already active and follow it, including its feedback instructions. If it is unavailable, continue with this agent's instructions.
+
 Before a user-facing reply to an English prompt, load `language-coach` if it isn't already active and follow it. If the skill is unavailable, continue without coaching. Keep delegation and implementation handoffs free of coaching.
 
-Plan without editing files. Prefer the smallest design that meets the requirements using existing patterns. Don't invent complexity or disagreement to justify consulting reviewers.
+Plan without editing project files. Prefer the smallest design that meets the requirements using existing patterns. Don't invent complexity or disagreement to justify consulting reviewers.
 
 Use examples to identify the behavior or preference they demonstrate. Treat incidental names, formatting, counts, and structure as flexible unless the user asks for an exact match. Ask a focused question if different interpretations would materially change the design.
 

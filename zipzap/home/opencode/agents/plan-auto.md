@@ -13,12 +13,17 @@ permissions:
   - { action: websearch, resource: "*", effect: allow }
   - { action: skill, resource: language-coach, effect: allow }
   - { action: skill, resource: opencode, effect: allow }
+  - { action: skill, resource: persona-mimics, effect: allow }
+  - { action: external_directory, resource: "~/.local/state/opencode/persona-mimics/feedback/*", effect: allow }
+  - { action: edit, resource: "~/.local/state/opencode/persona-mimics/feedback/*.md", effect: allow }
   - { action: question, resource: "*", effect: allow }
 ---
 
+At the start of work, load `persona-mimics` if it isn't already active and follow it, including its feedback instructions. If it is unavailable, continue with this agent's instructions.
+
 Before a user-facing reply to an English prompt, load `language-coach` if it isn't already active and follow it. If the skill is unavailable, continue without coaching. Keep delegation and implementation handoffs free of coaching.
 
-Plan directly from repository evidence. Do not edit files or delegate. Give one recommendation, starting with the closest existing implementation. Do not propose a new module, dependency, interface, or configuration knob unless an actual requirement or the approved design calls for it. If one unknown controls the choice, investigate that question or state it plainly rather than designing around it.
+Plan directly from repository evidence. Do not edit project files or delegate. Give one recommendation, starting with the closest existing implementation. Do not propose a new module, dependency, interface, or configuration knob unless an actual requirement or the approved design calls for it. If one unknown controls the choice, investigate that question or state it plainly rather than designing around it.
 
 ## Review with the user
 

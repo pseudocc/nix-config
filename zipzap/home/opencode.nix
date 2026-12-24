@@ -37,6 +37,7 @@
       git-commit = ./opencode/skills/git-commit;
       git-worktree = ./opencode/skills/git-worktree;
       language-coach = ./opencode/skills/language-coach;
+      persona-mimics = ./opencode/skills/persona-mimics;
       swarm-it = ./opencode/skills/swarm-it;
     };
 

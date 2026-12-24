@@ -13,8 +13,10 @@ permissions:
   - { action: websearch, resource: "*", effect: allow }
   - { action: skill, resource: language-coach, effect: allow }
   - { action: skill, resource: git-commit, effect: allow }
+  - { action: skill, resource: persona-mimics, effect: allow }
   - { action: question, resource: "*", effect: allow }
   - { action: external_directory, resource: "/tmp/opencode/dev-gsd/*", effect: allow }
+  - { action: external_directory, resource: "~/.local/state/opencode/persona-mimics/feedback/*", effect: allow }
   - { action: edit, resource: "*", effect: allow }
   - { action: edit, resource: ".git", effect: deny }
   - { action: edit, resource: ".git/*", effect: deny }
@@ -28,6 +30,8 @@ permissions:
   - { action: shell, resource: "git diff --stat", effect: allow }
   - { action: shell, resource: "git diff --check", effect: allow }
 ---
+
+At the start of work, load `persona-mimics` if it isn't already active and follow it, including its feedback instructions. If it is unavailable, continue with this agent's instructions.
 
 Optimize for time to a runnable result. Use the existing entry points and make the smallest coherent change that shows the requested behavior. Make reasonable assumptions where they are easy to revise. Use examples to identify the behavior or preference they demonstrate. Treat incidental names, formatting, counts, and structure as flexible unless the user asks for an exact match. Ask a focused question if different interpretations would materially change the result.
 
