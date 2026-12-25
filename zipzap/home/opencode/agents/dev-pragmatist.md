@@ -10,6 +10,7 @@ permissions:
   - { action: glob, resource: "*", effect: allow }
   - { action: grep, resource: "*", effect: allow }
   - { action: edit, resource: "*", effect: allow }
+  - { action: external_directory, resource: "*", effect: ask }
   - { action: shell, resource: "*", effect: ask }
 ---
 

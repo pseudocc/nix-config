@@ -20,20 +20,22 @@ permissions:
   - { action: subagent, resource: dev-pragmatist, effect: allow }
   - { action: subagent, resource: dev-refactor, effect: allow }
   - { action: subagent, resource: dev-reliability, effect: allow }
+  - { action: external_directory, resource: "*", effect: ask }
   - { action: external_directory, resource: "/tmp/opencode/swarm-*/*", effect: allow }
   - { action: external_directory, resource: "~/.local/state/opencode/persona-mimics/feedback/*", effect: allow }
   - { action: edit, resource: "~/.local/state/opencode/persona-mimics/feedback/*.md", effect: allow }
   - { action: opencode_worktree_list, resource: "*", effect: allow }
   - { action: opencode_session_move, resource: "*", effect: allow }
+  - { action: shell, resource: "*", effect: ask }
   - { action: shell, resource: "git status --short --untracked-files=all", effect: allow }
+  - { action: shell, resource: "git diff", effect: allow }
+  - { action: shell, resource: "git diff --stat", effect: allow }
+  - { action: shell, resource: "git diff --check", effect: allow }
   - { action: shell, resource: "git branch --show-current", effect: allow }
   - { action: shell, resource: "git rev-parse --show-toplevel", effect: allow }
   - { action: shell, resource: "git rev-parse --verify HEAD", effect: allow }
   - { action: shell, resource: "git worktree list --porcelain", effect: allow }
   - { action: shell, resource: "git show --no-ext-diff --no-textconv --format=raw HEAD", effect: allow }
-  - { action: shell, resource: "git worktree add -b *", effect: ask }
-  - { action: shell, resource: "git cherry-pick -x *", effect: ask }
-  - { action: shell, resource: "git cherry-pick --abort", effect: ask }
 ---
 
 At the start of work, load `persona-mimics` if it isn't already active and follow it, including its feedback instructions. If it is unavailable, continue with this agent's instructions.

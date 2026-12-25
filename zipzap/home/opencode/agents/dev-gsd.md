@@ -15,6 +15,7 @@ permissions:
   - { action: skill, resource: git-commit, effect: allow }
   - { action: skill, resource: persona-mimics, effect: allow }
   - { action: question, resource: "*", effect: allow }
+  - { action: external_directory, resource: "*", effect: ask }
   - { action: external_directory, resource: "/tmp/opencode/dev-gsd/*", effect: allow }
   - { action: external_directory, resource: "~/.local/state/opencode/persona-mimics/feedback/*", effect: allow }
   - { action: edit, resource: "*", effect: allow }
