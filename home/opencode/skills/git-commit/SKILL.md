@@ -7,7 +7,20 @@ description: Create a scoped Conventional Commit with GPG signing and an unsigne
 
 Create a commit only when the user asks for one. Inspect `git status --short`, the staged diff, and any unstaged changes relevant to the request. Stage only the intended changes and verify what will be committed. Preserve unrelated work, including anything already staged. If you cannot isolate the intended changes without disturbing unrelated or partially staged work, ask before proceeding.
 
-Use a Conventional Commit subject (`type(scope): summary`, with optional scope). Keep it short and imperative. Add a body when it explains why the change was made or clarifies a non-obvious decision.
+## Format the message
+
+Follow the repository's commit-message rules if it specifies a different format. Otherwise:
+
+- Write one Conventional Commit subject (`type(scope): summary`, with optional scope). Use an imperative verb and no trailing period. Keep the entire subject, including the prefix, at 50 characters or fewer.
+- Add a body when it explains why the change was made or clarifies a non-obvious decision. Leave one blank line after the subject and hard-wrap body text at 72 characters per line.
+- Check the actual line lengths before committing. Insert real newlines in the body; terminal wrapping does not count.
+
+```text
+refactor(nixos): share laptop configuration
+
+Move the shared desktop out of the retired host so a new laptop can
+reuse it without inheriting ziczac's hardware and display settings.
+```
 
 ## Sign first
 
