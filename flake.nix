@@ -64,23 +64,12 @@
       packages.neovim-terminal = ./packages/neovim-terminal.nix;
     };
   in {
-    nixosConfigurations = {
-      zipzap = nixpkgs.lib.nixosSystem rec {
-        specialArgs = { inherit flakes; };
-        system = "x86_64-linux";
-        modules = [
-          ./nixos.nix
-          ./zipzap/nixos.nix
-        ];
-      };
-      ziczac = nixpkgs.lib.nixosSystem rec {
-        specialArgs = { inherit flakes; };
-        system = "x86_64-linux";
-        modules = [
-          ./nixos.nix
-          ./ziczac/nixos.nix
-        ];
-      };
+    nixosConfigurations.ziczac = nixpkgs.lib.nixosSystem {
+      specialArgs = { inherit flakes; };
+      modules = [
+        ./nixos.nix
+        ./ziczac/nixos.nix
+      ];
     };
   };
 }

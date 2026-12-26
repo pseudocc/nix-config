@@ -28,17 +28,8 @@ in {
     ./wofi.nix
     ./waybar.nix
     ./swaync.nix
-    ./kanshi.nix
     ./yazi.nix
   ];
-
-  services.hypriio = {
-    enable = true;
-    settings = {
-      output = "eDP-1";
-      restart-services = [ "hyprpaper.service" ];
-    };
-  };
 
   home.packages = with pkgs; [
     discord
@@ -146,13 +137,6 @@ in {
     configType = "lua";
 
     settings = {
-      monitor = {
-        output = "eDP-1";
-        mode = "highres";
-        position = "auto";
-        scale = "auto";
-      };
-
       on = [
         {
           _args = [
@@ -323,22 +307,7 @@ in {
         ghostty = lib.getExe config.programs.ghostty.package;
         nvim-term = lib.getExe' neovim-terminal "nvim-term";
         swaync-client = lib.getExe' pkgs.swaynotificationcenter "swaync-client";
-        set-scale = keys: scale: let
-          luaScale =
-            if builtins.isString scale
-            then ''"${scale}"''
-            else toString scale;
-        in {
-          _args = [
-            keys
-            (lua ''function()
-              hl.monitor({ output = "eDP-1", mode = "highres", position = "auto", scale = ${luaScale} })
-            end'')
-          ];
-        };
       in [
-        (set-scale "${mod} + F1" 1)
-        (set-scale "${mod} + SHIFT + F1" "auto")
         (bind "${mod} + T" "exec_cmd(${builtins.toJSON ghostty})")
         (bind "${mod} + SHIFT + T" "exec_cmd(${builtins.toJSON "${ghostty} --command='${nvim-term}' --confirm-close-surface=false --class=${nvim-term-class}"})")
         (bind "${mod} + R" "exec_cmd(${builtins.toJSON wofi})")

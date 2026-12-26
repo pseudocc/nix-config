@@ -1,5 +1,5 @@
 # vim: et:ts=2:sw=2
-{ nixosConfig, lib, pkgs, zsetup, flakes, modulesPath, ... }: let
+{ nixosConfig, lib, pkgs, flakes, modulesPath, ... }: let
   cursor = {
     name = "Bibata-Modern-Ice";
     size = 24;

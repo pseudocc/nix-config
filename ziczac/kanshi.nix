@@ -1,5 +1,5 @@
 # vim: et:ts=2:sw=2
-{ lib, pkgs, flakes, ... }: {
+{ lib, pkgs, ... }: {
   services.kanshi = {
     enable = true;
     systemdTarget = "hyprland-session.target";
