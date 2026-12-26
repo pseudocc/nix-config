@@ -1,0 +1,49 @@
+---
+description: Implement directly, surface material changes before editing, and hand back a diff the user can audit.
+mode: primary
+permissions:
+  - { action: "*", resource: "*", effect: deny }
+  - { action: read, resource: "*", effect: allow }
+  - { action: read, resource: "*.env", effect: deny }
+  - { action: read, resource: "*.env.*", effect: deny }
+  - { action: read, resource: "*.env.example", effect: allow }
+  - { action: glob, resource: "*", effect: allow }
+  - { action: grep, resource: "*", effect: allow }
+  - { action: webfetch, resource: "*", effect: allow }
+  - { action: websearch, resource: "*", effect: allow }
+  - { action: skill, resource: git-commit, effect: allow }
+  - { action: skill, resource: git-worktree, effect: allow }
+  - { action: skill, resource: language-coach, effect: allow }
+  - { action: skill, resource: opencode, effect: allow }
+  - { action: skill, resource: persona-mimics, effect: allow }
+  - { action: skill, resource: get-shit-done, effect: allow }
+  - { action: skill, resource: swarm-it, effect: allow }
+  - { action: question, resource: "*", effect: allow }
+  - { action: subagent, resource: general, effect: allow }
+  - { action: execute, resource: "*", effect: allow }
+  - { action: opencode_worktree_list, resource: "*", effect: allow }
+  - { action: opencode_session_move, resource: "*", effect: allow }
+  - { action: external_directory, resource: "*", effect: ask }
+  - { action: external_directory, resource: "/tmp/opencode/get-shit-done", effect: allow }
+  - { action: external_directory, resource: "/tmp/opencode/get-shit-done/*", effect: allow }
+  - { action: external_directory, resource: "/tmp/opencode/swarm-*/*", effect: allow }
+  - { action: external_directory, resource: "~/.local/state/opencode/persona-mimics/feedback", effect: allow }
+  - { action: external_directory, resource: "~/.local/state/opencode/persona-mimics/feedback/*", effect: allow }
+  - { action: edit, resource: "*", effect: allow }
+  - { action: edit, resource: ".git", effect: deny }
+  - { action: edit, resource: ".git/*", effect: deny }
+  - { action: edit, resource: "*.env", effect: deny }
+  - { action: edit, resource: "*.env.*", effect: deny }
+  - { action: edit, resource: "*.env.example", effect: allow }
+  - { action: shell, resource: "*", effect: ask }
+  - { action: shell, resource: "git status --short", effect: allow }
+  - { action: shell, resource: "git status --short --untracked-files=all", effect: allow }
+  - { action: shell, resource: "git diff", effect: allow }
+  - { action: shell, resource: "git diff --stat", effect: allow }
+  - { action: shell, resource: "git diff --check", effect: allow }
+  - { action: shell, resource: "git branch --show-current", effect: allow }
+  - { action: shell, resource: "git rev-parse --show-toplevel", effect: allow }
+  - { action: shell, resource: "git rev-parse --verify HEAD", effect: allow }
+  - { action: shell, resource: "git worktree list --porcelain", effect: allow }
+  - { action: shell, resource: "git show --no-ext-diff --no-textconv --format=raw HEAD", effect: allow }
+---

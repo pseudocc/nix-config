@@ -1,5 +1,7 @@
 # vim: et:ts=2:sw=2
 { pkgs, flakes, ... }: {
+  xdg.configFile."opencode/plugins/cool-agents".source = ./opencode/plugins/cool-agents;
+
   programs.opencode = {
     enable = true;
     package = pkgs.unstable.opencode.overrideAttrs (final: previous: {
@@ -20,20 +22,12 @@
     });
 
     agents = {
-      dev-auto = ./opencode/agents/dev-auto.md;
-      dev-gsd = ./opencode/agents/dev-gsd.md;
-      dev-pragmatist = ./opencode/agents/dev-pragmatist.md;
-      dev-refactor = ./opencode/agents/dev-refactor.md;
-      dev-reliability = ./opencode/agents/dev-reliability.md;
-      plan-auto = ./opencode/agents/plan-auto.md;
-      plan-brainstorm = ./opencode/agents/plan-brainstorm.md;
-      plan-design-architect = ./opencode/agents/plan-design-architect.md;
-      plan-design-pragmatist = ./opencode/agents/plan-design-pragmatist.md;
-      plan-design-skeptic = ./opencode/agents/plan-design-skeptic.md;
-      plan-design-throwaway = ./opencode/agents/plan-design-throwaway.md;
+      cool-design = ./opencode/agents/cool-design.md;
+      cool-dev = ./opencode/agents/cool-dev.md;
     };
 
     skills = {
+      get-shit-done = ./opencode/skills/get-shit-done;
       git-commit = ./opencode/skills/git-commit;
       git-worktree = ./opencode/skills/git-worktree;
       language-coach = ./opencode/skills/language-coach;
