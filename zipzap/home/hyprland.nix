@@ -57,11 +57,14 @@ in {
   programs.hyprlock = {
     enable = true;
     settings = {
-      auth.fingerprint.enable = true;
+      auth.fingerprint = {
+        enabled = nixosConfig.services.fprintd.enable;
+        ready_message = "Touch the fingerprint reader or type your password";
+      };
 
       general = {
-        disable_loading_bar = false;
         hide_cursor = true;
+        ignore_empty_input = true;
       };
 
       background = [{

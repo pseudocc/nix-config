@@ -191,6 +191,9 @@ in {
       environment.systemPackages = [ cfg.desktop ];
       programs.dconf.enable = true;
 
+      # Hyprlock talks to fprintd directly, so PAM only handles the password.
+      security.pam.services.hyprlock.fprintAuth = false;
+
       services.greetd = {
         enable = cfg.session != null;
         useTextGreeter = true;
