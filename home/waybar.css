@@ -2,7 +2,7 @@
 
 * {
   font-family: 'NotoSans Nerd Font Propo', sans-serif;
-  font-size: 13px;
+  font-size: 14px;
   min-height: 0;
   border-radius: 0;
 }
@@ -211,7 +211,7 @@ tooltip {
 }
 
 #tray {
-  padding: 0 5px;
+  padding: 0 8px;
 }
 
 #clock {
