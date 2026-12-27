@@ -45,6 +45,14 @@ in {
     "${pkgs.chromium}/share"
   ];
 
+  # The generic xdg-open parser treats quotes in Exec's executable as literal.
+  xdg.dataFile."applications/Mattermost.desktop".source =
+    let executable = lib.getExe pkgs.mattermost-desktop;
+    in pkgs.runCommandLocal "Mattermost.desktop" { } ''
+      substitute ${pkgs.mattermost-desktop}/share/applications/Mattermost.desktop "$out" \
+        --replace-quiet 'Exec="${executable}"' 'Exec=${executable}'
+    '';
+
   programs.hyprlock = {
     enable = true;
     settings = {
