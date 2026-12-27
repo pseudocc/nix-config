@@ -167,8 +167,8 @@ in {
         render.cm_auto_hdr = 0;
 
         general = {
-          gaps_in = 5;
-          gaps_out = 15;
+          gaps_in = 4;
+          gaps_out = 8;
           border_size = 2;
           layout = "dwindle";
           col = {
@@ -177,7 +177,7 @@ in {
                 (rgba colors.yellow "ff")
                 (rgba colors.red "ff")
               ];
-              angle = 30;
+              angle = 25;
             };
             inactive_border = rgba colors.bright.black "cc";
           };
