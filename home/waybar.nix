@@ -1,63 +1,101 @@
 # vim: et:ts=2:sw=2
-{ lib, pkgs, flakes, ... }: {
-  home.packages = with pkgs; [ brightnessctl ];
+{ config, lib, pkgs, flakes, ... }:
+let
+  barBackground = "#080d1b";
+  neonCyan = "#73f5ff";
+in {
+  home.packages = with pkgs; [ adwaita-icon-theme brightnessctl ];
+
   programs.waybar = {
     enable = true;
     systemd.enable = true;
+    package = pkgs.waybar.overrideAttrs (old: {
+      patches = (old.patches or [ ]) ++ [ ./waybar-pages.patch ];
+    });
 
     settings.default = let
       escape = builtins.fromJSON;
+      swaync-client = lib.getExe' config.services.swaync.package "swaync-client";
     in {
       layer = "top";
-      margin = "5 10";
-      height = 30;
+      height = 34;
       position = "bottom";
       mod = "dock";
       gtk-layer-shell = true;
       passthrough = false;
 
-      modules-left = [
-        "tray"
-        "clock"
-        "hyprland/workspaces"
-      ];
-
+      modules-left = [ "tray" "hyprland/workspaces" ];
       modules-center = [ "hyprland/window" ];
+      modules-right = [ "group/pages" ];
 
-      modules-right = [
-        "network"
-        "group/audio"
-        "group/hardware"
-        "backlight"
-      ];
-
-      "group/hardware" = {
+      "group/pages" = {
         orientation = "horizontal";
-        modules = [
-          "cpu"
-          "memory"
-          "battery"
-        ];
+        stack = true;
+        modules = [ "group/status" "group/audio" "group/system" ];
+      };
+
+      "group/status" = {
+        orientation = "inherit";
+        title = "Status";
+        icon-name = "network-wireless-symbolic";
+        modules = [ "network" "clock" "custom/notifications" ];
       };
 
       "group/audio" = {
-        orientation = "horizontal";
-        modules = [
-          "pulseaudio"
-          "pulseaudio#microphone"
-        ];
+        orientation = "inherit";
+        title = "Audio and brightness";
+        icon-name = "audio-volume-high-symbolic";
+        modules = [ "pulseaudio" "pulseaudio#microphone" "backlight" ];
       };
 
-      tray.spacing = 10;
+      "group/system" = {
+        orientation = "inherit";
+        title = "System";
+        icon-name = "preferences-system-symbolic";
+        modules = [ "cpu" "memory" "battery" ];
+      };
+
+      "custom/notifications" = {
+        exec = ''
+          ${swaync-client} --subscribe-waybar | ${lib.getExe pkgs.jq} --unbuffered -c '
+            .text |= if . == "0" then "" else
+              " <span size=\"small\" rise=\"3500\" weight=\"bold\" foreground=\"${barBackground}\" background=\"${neonCyan}\"> \(.) </span>"
+            end
+          '
+        '';
+        return-type = "json";
+        restart-interval = 5;
+        exec-on-event = false;
+        format = "{icon}{text}";
+        format-icons = {
+          none = "󰂜";
+          notification = "󱅫";
+          dnd-none = "󰪓";
+          dnd-notification = "󰂠";
+          inhibited-none = "󰪑";
+          inhibited-notification = "󰂛";
+          dnd-inhibited-none = "󰪓";
+          dnd-inhibited-notification = "󰂠";
+        };
+        tooltip = false;
+        on-click = "${swaync-client} --toggle-panel --skip-wait";
+        on-click-right = "${swaync-client} --toggle-dnd --skip-wait";
+      };
+
+      tray = {
+        icon-size = 15;
+        spacing = 8;
+      };
 
       "hyprland/window" = {
         max-length = 60;
-        separate-output = true;
+        icon = true;
+        icon-size = 16;
       };
 
       clock = {
-        format = escape ''"\uf017 {:%R}"'';
-        tooltip-format = escape ''"<big>\uf133 {:%y/%m/%d}</big>\n<tt><small>{calendar}</small></tt>"'';
+        format = "{:%R}";
+        tooltip-format = "<big>{:%A, %d %B}</big>\n<tt><small>{calendar}</small></tt>";
       };
 
       backlight = let
@@ -75,33 +113,19 @@
         on-click-right = light "60%";
         on-scroll-up = light "+5%";
         on-scroll-down = light "5%-";
-        min-length = 6;
       };
 
       battery = {
         states = {
-          good = 95;
           warning = 30;
           critical = 20;
         };
         format = "{icon} {capacity}%";
-        format-charging = escape ''"\udb80\udc84 {capacity}%"'';
-        format-plugged = escape ''"\ueb2d {capacity}%"'';
-        format-alt = "{time} {icon}";
-        format-icons = [
-          (escape ''"\udb80\udc8e"'')
-          (escape ''"\udb80\udc7a"'')
-          (escape ''"\udb80\udc7b"'')
-          (escape ''"\udb80\udc7c"'')
-          (escape ''"\udb80\udc7d"'')
-          (escape ''"\udb80\udc7e"'')
-          (escape ''"\udb80\udc7f"'')
-          (escape ''"\udb80\udc80"'')
-          (escape ''"\udb80\udc81"'')
-          (escape ''"\udb80\udc82"'')
-          (escape ''"\udb80\udc79"'')
-        ];
-        min-length = 6;
+        format-icons = [ "󰂃" "󰁺" "󰁼" "󰁾" "󰂀" "󰂂" "󰁹" ];
+        format-charging = "󰂄 {capacity}%";
+        format-plugged = "󰂄 {capacity}%";
+        format-discharging-warning = "󰁻 {capacity}%";
+        format-discharging-critical = "󰂃 {capacity}%";
       };
 
       pulseaudio = {
@@ -137,40 +161,38 @@
       };
 
       network = {
-        format = "{ifname}";
-        format-ethernet = escape ''"\uf0c1 {ipaddr}/{cidr}"'';
-        format-wifi = escape ''"\uf1eb {essid} ({signalStrength}%)"'';
-        format-disconnected = "busted";
+        format = "󰈀";
+        format-ethernet = "󰈀";
+        format-wifi = "{icon}";
+        format-icons = [ "󰤯" "󰤟" "󰤢" "󰤥" "󰤨" ];
+        format-disconnected = "󰤮";
+        format-disabled = "󰤭";
         tooltip-format = escape ''"\udb81\udef3 {ifname} via {gwaddr}"'';
-        tooltip-format-ethernet = escape ''"\uf0c1 {ifname}"'';
-        tooltip-format-wifi = escape ''"\uf1eb {essid} ({signalStrength}%)"'';
+        tooltip-format-ethernet = "{ifname}\n{ipaddr}/{cidr}";
+        tooltip-format-wifi = "{essid} ({signalStrength}%)\n{ipaddr}/{cidr}";
         tooltip-format-disconnected = "Disconnected";
-        max-length = 50;
+        tooltip-format-disabled = "Wi-Fi disabled";
       };
 
       cpu = {
         interval = 10;
         format = escape ''"\uf4bc {}%"'';
-        min-length = 8;
       };
 
       memory = {
         interval = 10;
         format = escape ''"\ue266 {}%"'';
-        min-length = 8;
       };
     };
 
     style = with flakes.colors; ''
-      @define-color base transparent;
-      @define-color surface #${surface};
-      @define-color inactive #${bright.black};
-      @define-color highlight #${highlight};
-      @define-color clock #${yellow};
-      @define-color network #${bright.yellow};
-      @define-color sound #${blue};
-      @define-color microphone #${magenta};
-      @define-color battery #${green};
+      @define-color base ${barBackground};
+      @define-color text #${bright.white};
+      @define-color muted #${white};
+      @define-color cyan ${neonCyan};
+      @define-color magenta #fe83e6;
+      @define-color warning #${bright.yellow};
+      @define-color critical #${bright.red};
     '' + builtins.readFile ./waybar.css;
   };
 }

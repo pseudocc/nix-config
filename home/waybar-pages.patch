@@ -1,0 +1,94 @@
+diff --git a/include/group.hpp b/include/group.hpp
+--- a/include/group.hpp
++++ b/include/group.hpp
+@@ -1,6 +1,7 @@
+ #pragma once
+ 
+ #include <gtkmm/box.h>
++#include <gtkmm/stack.h>
+ #include <gtkmm/widget.h>
+ #include <json/json.h>
+ 
+@@ -19,10 +20,11 @@ class Group : public AModule {
+   operator Gtk::Widget&() override;
+ 
+   virtual Gtk::Box& getBox();
+-  void addWidget(AModule* module);
++  void addWidget(AModule* module, const std::string& ref, const Json::Value& child_config);
+ 
+  protected:
+   Gtk::Box box;
++  Gtk::Stack* stack = nullptr;
+   Gtk::Box revealer_box;
+   Gtk::Box leader_revealer_box;
+   Gtk::Revealer revealer;
+diff --git a/src/bar.cpp b/src/bar.cpp
+--- a/src/bar.cpp
++++ b/src/bar.cpp
+@@ -773,7 +773,7 @@ void waybar::Bar::getModules(const Factory& factory, const std::string& pos,
+         std::shared_ptr<AModule> module_sp(module);
+         modules_all_.emplace_back(module_sp);
+         if (group != nullptr) {
+-          group->addWidget(module);
++          group->addWidget(module, ref, config[ref]);
+         } else {
+           if (pos == "modules-left") {
+             modules_left_.emplace_back(module_sp);
+diff --git a/src/group.cpp b/src/group.cpp
+--- a/src/group.cpp
++++ b/src/group.cpp
+@@ -1,6 +1,7 @@
+ #include "group.hpp"
+ 
+ #include <fmt/format.h>
++#include <gtkmm/stackswitcher.h>
+ 
+ #include <util/command.hpp>
+ 
+@@ -51,7 +52,14 @@ Group::Group(const std::string& name, const std::string& id, const Json::Value& c
+     throw std::runtime_error("Invalid orientation value: " + orientation);
+   }
+ 
+-  if (config_["drawer"].isObject()) {
++  if (config_["stack"].isBool() && config_["stack"].asBool()) {
++    stack = Gtk::make_managed<Gtk::Stack>();
++    auto* switcher = Gtk::make_managed<Gtk::StackSwitcher>();
++    switcher->set_orientation(box.get_orientation());
++    switcher->set_stack(*stack);
++    box.pack_start(*stack, false, false);
++    box.pack_start(*switcher, false, false);
++  } else if (config_["drawer"].isObject()) {
+     is_drawer = true;
+ 
+     const auto& drawer_config = config_["drawer"];
+@@ -251,7 +259,9 @@ auto Group::update() -> void {
+     }
+   }
+ 
+-  if (is_drawer && empty_if_drawer_empty) {
++  if (stack != nullptr) {
++    has_visible_child = stack->get_visible_child() != nullptr;
++  } else if (is_drawer && empty_if_drawer_empty) {
+     has_visible_child = has_visible_drawer_child;
+   } else {
+     for (auto* child : box.get_children()) {
+@@ -286,10 +296,17 @@ bool Group::handleScroll(GdkEventScroll* e) {
+ 
+ Gtk::Box& Group::getBox() { return is_drawer ? (is_first_widget ? box : revealer_box) : box; }
+ 
+-void Group::addWidget(AModule* module) {
++void Group::addWidget(AModule* module, const std::string& ref, const Json::Value& child_config) {
+   Gtk::Widget& widget = *module;
+ 
+-  if (is_drawer && is_first_widget && hide_leader_when_expanded) {
++  if (stack != nullptr) {
++    widget.set_halign(Gtk::ALIGN_END);
++    const auto title = child_config.get("title", ref).asString();
++    stack->add(widget, ref, title);
++    if (child_config["icon-name"].isString()) {
++      stack->child_property_icon_name(widget) = child_config["icon-name"].asString();
++    }
++  } else if (is_drawer && is_first_widget && hide_leader_when_expanded) {
+     leader_revealer_box.pack_start(widget, false, false);
+     if (drawer_left_to_right) {
+       box.pack_start(leader_revealer, false, false);
