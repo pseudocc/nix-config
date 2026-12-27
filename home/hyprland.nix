@@ -279,6 +279,13 @@ in {
         { leaf = "workspaces"; enabled = true; speed = 2.6; bezier = "easeoutback"; style = "slide"; }
       ];
 
+      layer_rule = [
+        {
+          match.namespace = "swaync-control-center";
+          animation = "slide right";
+        }
+      ];
+
       window_rule = [
         {
           match.class = nvim-term-class;

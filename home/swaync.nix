@@ -1,7 +1,18 @@
 # vim: et:ts=2:sw=2
-{ lib, pkgs, flakes, ... }:
+{ config, lib, pkgs, ... }:
 let
-  colors = flakes.colors;
+  audioPicker = pkgs.writeShellApplication {
+    name = "swaync-audio-picker";
+    runtimeInputs = [
+      config.programs.wofi.package
+      config.services.swaync.package
+      pkgs.pulseaudio
+      pkgs.libnotify
+    ];
+    text = ''
+      exec ${lib.getExe pkgs.python3} ${./swaync-audio.py} "$@"
+    '';
+  };
 in {
   services.swaync = {
     enable = true;
@@ -33,11 +44,12 @@ in {
       script-fail-notify = true;
 
       widgets = [
-        "title"
+        "dnd"
+        "buttons-grid#audio-devices"
         "volume"
+        "title"
         "notifications"
         "mpris"
-        "dnd"
       ];
 
       widget-config.title = {
@@ -47,6 +59,14 @@ in {
       };
 
       widget-config.dnd.text = "Do not disturb";
+
+      widget-config."buttons-grid#audio-devices" = {
+        buttons-per-row = 2;
+        actions = [
+          { label = "Output"; command = "${lib.getExe audioPicker} sink"; }
+          { label = "Microphone"; command = "${lib.getExe audioPicker} source"; }
+        ];
+      };
 
       widget-config.volume = {
         label = "";
@@ -58,11 +78,35 @@ in {
       };
 
       widget-config.mpris = {
+        autohide = true;
         image-size = 85;
         image-radius = 5;
       };
     };
   };
+
+  xdg.configFile."swaync/style.css".source = lib.mkForce (pkgs.writeText "swaync-style.css" ''
+    @import url("${config.services.swaync.style}");
+
+    .widget-buttons-grid.audio-devices {
+      padding-top: 6px;
+    }
+
+    .widget-buttons-grid.audio-devices > flowbox > flowboxchild > button {
+      background: alpha(currentColor, 0.09);
+      border-radius: 7px;
+      margin: 0 2px;
+      padding: 6px 12px;
+    }
+
+    .widget-buttons-grid.audio-devices > flowbox > flowboxchild > button:hover {
+      background: alpha(currentColor, 0.18);
+    }
+
+    .widget-buttons-grid.audio-devices > flowbox > flowboxchild > button > label {
+      font-size: 1rem;
+    }
+  '');
 
   catppuccin.swaync = {
     enable = true;
