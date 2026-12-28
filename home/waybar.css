@@ -13,18 +13,25 @@ window#waybar {
   background-repeat: no-repeat;
   background-size: 200% 2px;
   background-position: 0% 100%;
-  color: @text;
+  color: @cyan;
   border-top: 1px solid alpha(@cyan, 0.34);
   animation: neon-sweep 5s ease-in-out infinite alternate;
 }
 
 @keyframes neon-sweep {
-  to { background-position: 100% 100%; }
+  from {
+    background-position: 0% 100%;
+    color: @cyan;
+  }
+  to {
+    background-position: 100% 100%;
+    color: @magenta;
+  }
 }
 
-@keyframes neon-foreground {
-  from { color: @cyan; }
-  to { color: @magenta; }
+label.module,
+#tray {
+  color: @text;
 }
 
 tooltip {
@@ -49,8 +56,14 @@ tooltip {
 }
 
 #workspaces button label {
+  color: inherit;
   font-family: monospace;
   font-weight: normal;
+}
+
+#workspaces button.active,
+#workspaces button.focused {
+  color: inherit;
 }
 
 #window {
@@ -60,6 +73,10 @@ tooltip {
 
 #pages stack {
   padding-right: 5px;
+}
+
+#pages stack label {
+  color: inherit;
 }
 
 #pages stackswitcher {
@@ -75,7 +92,12 @@ tooltip {
   box-shadow: none;
 }
 
+#pages stackswitcher button:checked {
+  color: inherit;
+}
+
 #pages stackswitcher image {
+  color: inherit;
   -gtk-icon-theme: "Adwaita";
 }
 
@@ -86,13 +108,6 @@ tooltip {
   background-clip: padding-box;
 }
 
-#workspaces button.active label,
-#workspaces button.focused label,
-#pages stackswitcher button:checked image {
-  color: @cyan;
-  animation: neon-foreground 5s ease-in-out infinite alternate;
-}
-
 #workspaces button.urgent {
   background-color: alpha(@critical, 0.22);
   border-color: @critical;
@@ -100,7 +115,6 @@ tooltip {
 
 #workspaces button.urgent label {
   color: @critical;
-  animation: none;
 }
 
 #backlight,
@@ -119,9 +133,19 @@ tooltip {
   font-size: 15px;
 }
 
-#network,
-#clock {
-  color: @cyan;
+#custom-notifications image {
+  color: inherit;
+  -gtk-icon-theme: "Adwaita";
+}
+
+#custom-notifications.has-count label {
+  color: inherit;
+  min-width: 20px;
+  min-height: 20px;
+  margin-left: 3px;
+  font-size: 9px;
+  font-weight: bold;
+  background-image: radial-gradient(circle 10px, currentColor 9px, transparent 10px);
 }
 
 #workspaces button,
@@ -131,6 +155,7 @@ tooltip {
 #pages stackswitcher button image,
 #tray > widget image,
 #custom-notifications,
+#custom-notifications image,
 #network,
 #clock,
 #pulseaudio,
@@ -145,7 +170,7 @@ tooltip {
 #workspaces button:hover,
 #pages stackswitcher button:hover,
 #tray > widget:hover,
-#status > widget > box:hover > #custom-notifications,
+#custom-notifications:hover,
 #network:hover,
 #clock:hover,
 #pulseaudio:hover,
@@ -167,15 +192,13 @@ tooltip {
 #workspaces button:hover label,
 #pages stackswitcher button:hover image,
 #tray > widget:hover image,
-#status > widget > box:hover > #custom-notifications,
 #network:hover,
 #clock:hover,
 #pulseaudio:hover,
 #backlight:hover,
 #cpu:hover,
 #memory:hover,
-#battery:hover,
-#custom-notifications.cc-open {
+#battery:hover {
   text-shadow: 0 0 5px currentColor;
   -gtk-icon-shadow: 0 0 5px alpha(@cyan, 0.80);
 }
@@ -185,16 +208,19 @@ tooltip {
   background-color: alpha(@cyan, 0.26);
 }
 
-#custom-notifications.notification,
-#custom-notifications.inhibited-notification {
-  color: @magenta;
+#custom-notifications.has-count image,
+#custom-notifications:hover image,
+#custom-notifications.cc-open image {
+  -gtk-icon-shadow: 0 0 5px alpha(currentColor, 0.80);
 }
 
-#custom-notifications.dnd-none,
-#custom-notifications.dnd-notification,
-#custom-notifications.dnd-inhibited-none,
-#custom-notifications.dnd-inhibited-notification {
-  color: @critical;
+#custom-notifications.dnd-none image,
+#custom-notifications.dnd-notification image,
+#custom-notifications.inhibited-none image,
+#custom-notifications.inhibited-notification image,
+#custom-notifications.dnd-inhibited-none image,
+#custom-notifications.dnd-inhibited-notification image {
+  opacity: 0.60;
 }
 
 #network.disconnected,

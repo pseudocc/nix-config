@@ -55,29 +55,42 @@ in {
         modules = [ "cpu" "memory" "battery" ];
       };
 
-      "custom/notifications" = {
+      "custom/notifications" = let
+        bell = "preferences-system-notifications-symbolic";
+        quietBell = "notifications-disabled-symbolic";
+      in {
         exec = ''
           ${swaync-client} --subscribe-waybar | ${lib.getExe pkgs.jq} --unbuffered -c '
-            .text |= if . == "0" then "" else
-              " <span size=\"small\" rise=\"3500\" weight=\"bold\" foreground=\"${barBackground}\" background=\"${neonCyan}\"> \(.) </span>"
+            if .text == "0" then
+              .text = ""
+            else
+              .class |= ([.] | flatten) + ["has-count"] |
+              .text |= (
+                (if tonumber > 9 then "*" else . end) |
+                "<span foreground=\"${barBackground}\">\(.)</span>"
+              )
             end
           '
         '';
         return-type = "json";
         restart-interval = 5;
         exec-on-event = false;
-        format = "{icon}{text}";
+        # Waybar renders this directive as a separate GTK image before the label.
+        format = ''\0icon\1f{icon}\n{text}'';
+        icon = true;
+        icon-size = 15;
+        icon-spacing = 0;
         format-icons = {
-          none = "󰂜";
-          notification = "󱅫";
-          dnd-none = "󰪓";
-          dnd-notification = "󰂠";
-          inhibited-none = "󰪑";
-          inhibited-notification = "󰂛";
-          dnd-inhibited-none = "󰪓";
-          dnd-inhibited-notification = "󰂠";
+          none = bell;
+          notification = bell;
+          inhibited-none = bell;
+          inhibited-notification = bell;
+          dnd-none = quietBell;
+          dnd-notification = quietBell;
+          dnd-inhibited-none = quietBell;
+          dnd-inhibited-notification = quietBell;
         };
-        tooltip = false;
+        tooltip-format = "{tooltip}";
         on-click = "${swaync-client} --toggle-panel --skip-wait";
         on-click-right = "${swaync-client} --toggle-dnd --skip-wait";
       };
