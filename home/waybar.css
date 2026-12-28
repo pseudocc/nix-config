@@ -138,11 +138,16 @@ tooltip {
   -gtk-icon-theme: "Adwaita";
 }
 
+#custom-notifications:not(.has-count) image {
+  /* Split the badge's 20px width and 4px gap evenly around the bell. */
+  margin: 0 12px;
+}
+
 #custom-notifications.has-count label {
   color: inherit;
   min-width: 20px;
   min-height: 20px;
-  margin-left: 3px;
+  margin-left: 4px;
   font-size: 9px;
   font-weight: bold;
   background-image: radial-gradient(circle 10px, currentColor 9px, transparent 10px);
