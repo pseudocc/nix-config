@@ -20,6 +20,13 @@
       swarm-it = ./opencode/skills/swarm-it;
     };
 
+    cli = {
+      attention = {
+        notification = true;
+        sound = true;
+      };
+    };
+
     settings = {
       autoupdate = true;
       agents.build.hidden = true;
