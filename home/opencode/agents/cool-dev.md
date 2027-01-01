@@ -24,9 +24,8 @@ permissions:
   - { action: opencode_worktree_list, resource: "*", effect: allow }
   - { action: opencode_session_move, resource: "*", effect: allow }
   - { action: external_directory, resource: "*", effect: ask }
-  - { action: external_directory, resource: "/tmp/opencode/get-shit-done", effect: allow }
-  - { action: external_directory, resource: "/tmp/opencode/get-shit-done/*", effect: allow }
-  - { action: external_directory, resource: "/tmp/opencode/swarm-*/*", effect: allow }
+  - { action: external_directory, resource: "/tmp/opencode", effect: allow }
+  - { action: external_directory, resource: "/tmp/opencode/*", effect: allow }
   - { action: external_directory, resource: "~/.local/state/opencode/persona-mimics/feedback", effect: allow }
   - { action: external_directory, resource: "~/.local/state/opencode/persona-mimics/feedback/*", effect: allow }
   - { action: edit, resource: "*", effect: allow }
@@ -36,11 +35,17 @@ permissions:
   - { action: edit, resource: "*.env.*", effect: deny }
   - { action: edit, resource: "*.env.example", effect: allow }
   - { action: shell, resource: "*", effect: ask }
-  - { action: shell, resource: "git status --short", effect: allow }
-  - { action: shell, resource: "git status --short --untracked-files=all", effect: allow }
+  - { action: shell, resource: "git status *", effect: allow }
   - { action: shell, resource: "git diff", effect: allow }
   - { action: shell, resource: "git diff --stat", effect: allow }
   - { action: shell, resource: "git diff --check", effect: allow }
+  - { action: shell, resource: "git diff --name-only", effect: allow }
+  - { action: shell, resource: "git diff -- *", effect: allow }
+  - { action: shell, resource: "git diff --cached", effect: allow }
+  - { action: shell, resource: "git diff --cached --stat", effect: allow }
+  - { action: shell, resource: "git diff --cached --check", effect: allow }
+  - { action: shell, resource: "git diff --cached --name-only", effect: allow }
+  - { action: shell, resource: "git diff --cached -- *", effect: allow }
   - { action: shell, resource: "git branch --show-current", effect: allow }
   - { action: shell, resource: "git rev-parse --show-toplevel", effect: allow }
   - { action: shell, resource: "git rev-parse --verify HEAD", effect: allow }
